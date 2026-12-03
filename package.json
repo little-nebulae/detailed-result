@@ -28,7 +28,7 @@
   },
   "devDependencies": {
     "@arethetypeswrong/core": "0.18.5",
-    "@little-nebulae/error": "1.5.0",
+    "@little-nebulae/error": "1.6.0",
     "@little-nebulae/log": "0.5.0",
     "@little-nebulae/result": "1.6.1",
     "@oxc-node/cli": "1.0.3",
