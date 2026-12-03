@@ -1,6 +1,13 @@
+import type { AnyBaseError } from "@little-nebulae/error";
 import type { OperationDetails } from "@little-nebulae/log";
-import type { Success } from "@little-nebulae/result";
+import type { Failure, Success } from "@little-nebulae/result";
 
 export interface DetailedSucces<TData> extends Success<TData> {
   details: OperationDetails<"succeeded">;
+}
+
+export interface DetailedFailure<
+  TError extends AnyBaseError,
+> extends Failure<TError> {
+  details: OperationDetails<"failed">;
 }
