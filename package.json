@@ -28,6 +28,9 @@
   },
   "devDependencies": {
     "@arethetypeswrong/core": "0.18.5",
+    "@little-nebulae/error": "1.5.0",
+    "@little-nebulae/log": "0.5.0",
+    "@little-nebulae/result": "1.6.1",
     "@oxc-node/cli": "1.0.3",
     "@types/node": "26.6.11",
     "oxfmt": "0.81.0",
@@ -35,8 +38,15 @@
     "oxlint-tsgolint": "7.0.2009",
     "publint": "0.3.25",
     "tsdown": "0.23.7",
+    "type-fest": "6.0.3",
     "typescript": "7.1.0-beta",
     "vitest": "5.1.2"
+  },
+  "peerDependencies": {
+    "@little-nebulae/error": "^1.0.0",
+    "@little-nebulae/log": "0",
+    "@little-nebulae/result": "^1.0.0",
+    "type-fest": "^6.0.0"
   },
   "devEngines": {
     "packageManager": {
