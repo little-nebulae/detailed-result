@@ -4,7 +4,7 @@ import type { Simplify } from "type-fest";
 
 import { composeErrorMessage, UnexpectedError } from "@little-nebulae/error";
 
-import type { DetailedResult } from "@/types";
+import type { DetailedAsyncResult, DetailedResult } from "@/types";
 
 export function unwrapDetailedResult<TData>(
   result: DetailedResult<TData, AnyBaseError>,
@@ -22,4 +22,11 @@ export function unwrapDetailedResult<TData>(
     cause: error,
     meta: result.details as Simplify<OperationDetails<"failed">>,
   });
+}
+
+export async function unwrapDetailedAsyncResult<TData>(
+  asyncResult: DetailedAsyncResult<TData, AnyBaseError>,
+): Promise<{ data: TData; details: OperationDetails<"succeeded"> }> {
+  const result = await asyncResult;
+  return unwrapDetailedResult(result);
 }
