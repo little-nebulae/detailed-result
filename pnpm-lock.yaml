@@ -192,8 +192,8 @@ importers:
         specifier: 1.6.0
         version: 1.6.0(type-fest@6.0.3)
       '@little-nebulae/log':
-        specifier: 0.6.0
-        version: 0.6.0(type-fest@6.0.3)
+        specifier: 0.7.0
+        version: 0.7.0(@little-nebulae/utility-types@0.5.0(type-fest@6.0.3))(type-fest@6.0.3)
       '@little-nebulae/result':
         specifier: 1.6.1
         version: 1.6.1(@little-nebulae/error@1.6.0(type-fest@6.0.3))(type-fest@6.0.3)
@@ -264,15 +264,21 @@ packages:
     peerDependencies:
       type-fest: ^6.0.0
 
-  '@little-nebulae/log@0.6.0':
-    resolution: {integrity: sha512-pTOEMujfW5D8rxyIP7Mg/CXWsSrD2LRPdJgO0YdPnJm87LvtiM8DSorzdgjh/3hHFp5Gz11HH34qy+j8Rc9CxA==}
+  '@little-nebulae/log@0.7.0':
+    resolution: {integrity: sha512-x2j8e99wINxAOEc37OdQ1fJAgi6tER8LrNYfeUjK4R0jEdmoS2/mwnDcD2JObIaTx1JxWpeNAGWZ4d4pTTSlyw==}
     peerDependencies:
+      '@little-nebulae/utility-types': '0'
       type-fest: ^6.0.0
 
   '@little-nebulae/result@1.6.1':
     resolution: {integrity: sha512-iadNzqThbJ6JCzASep563lW+ffMh7cCsi7ZHTLhuwjxc0XqXhWup4cOKn/pGIVDmJS+EypcTRXcgUG7DZ2/5Ow==}
     peerDependencies:
       '@little-nebulae/error': ^1.0.0
+      type-fest: ^6.0.0
+
+  '@little-nebulae/utility-types@0.5.0':
+    resolution: {integrity: sha512-kWzZzvGFqA99Tkd73HAF3gNwKSWT21XmnUPC1rpnE53Q9TyfiSkuLYCWBc6csashNmozw/r03BDCxs4SCt38YQ==}
+    peerDependencies:
       type-fest: ^6.0.0
 
   '@loaderkit/resolve@1.0.6':
@@ -1466,13 +1472,18 @@ snapshots:
     dependencies:
       type-fest: 6.0.3
 
-  '@little-nebulae/log@0.6.0(type-fest@6.0.3)':
+  '@little-nebulae/log@0.7.0(@little-nebulae/utility-types@0.5.0(type-fest@6.0.3))(type-fest@6.0.3)':
     dependencies:
+      '@little-nebulae/utility-types': 0.5.0(type-fest@6.0.3)
       type-fest: 6.0.3
 
   '@little-nebulae/result@1.6.1(@little-nebulae/error@1.6.0(type-fest@6.0.3))(type-fest@6.0.3)':
     dependencies:
       '@little-nebulae/error': 1.6.0(type-fest@6.0.3)
+      type-fest: 6.0.3
+
+  '@little-nebulae/utility-types@0.5.0(type-fest@6.0.3)':
+    dependencies:
       type-fest: 6.0.3
 
   '@loaderkit/resolve@1.0.6':
