@@ -1,14 +1,18 @@
 import type { AnyBaseError } from "@little-nebulae/error";
-import type { OperationDetails } from "@little-nebulae/log";
 import type { Simplify } from "type-fest";
 
 import { composeErrorMessage, UnexpectedError } from "@little-nebulae/error";
 
-import type { DetailedAsyncResult, DetailedResult } from "@/types";
+import type {
+  DetailedAsyncResult,
+  DetailedResult,
+  FailedOperationDetails,
+  SuccessfulOperationDetails,
+} from "@/types";
 
 export function unwrapDetailedResult<TData>(
   result: DetailedResult<TData, AnyBaseError>,
-): { data: TData; details: OperationDetails<"succeeded"> } {
+): { data: TData; details: SuccessfulOperationDetails } {
   if (result.success) {
     const { data, details } = result;
     return { data, details };
@@ -20,13 +24,16 @@ export function unwrapDetailedResult<TData>(
       reason: `"${error.message}"`,
     }),
     cause: error,
-    meta: result.details as Simplify<OperationDetails<"failed">>,
+    meta: result.details as Simplify<FailedOperationDetails>,
   });
 }
 
 export async function unwrapDetailedAsyncResult<TData>(
   asyncResult: DetailedAsyncResult<TData, AnyBaseError>,
-): Promise<{ data: TData; details: OperationDetails<"succeeded"> }> {
+): Promise<{
+  data: TData;
+  details: SuccessfulOperationDetails;
+}> {
   const result = await asyncResult;
   return unwrapDetailedResult(result);
 }
