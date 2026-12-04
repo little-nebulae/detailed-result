@@ -52,7 +52,7 @@
     "packageManager": {
       "name": "pnpm",
       "version": "12.25.1",
-      "onFail": "warn"
+      "onFail": "download"
     },
     "runtime": {
       "name": "node",
