@@ -16,7 +16,6 @@ export type FailedOperationDetails = OperationDetails<
 export interface DetailedSucces<TData> extends Success<TData> {
   details: SuccessfulOperationDetails;
 }
-
 export interface DetailedFailure<
   TError extends AnyBaseError,
 > extends Failure<TError> {
@@ -26,7 +25,6 @@ export interface DetailedFailure<
 export type DetailedResult<TData, TError extends AnyBaseError> =
   | DetailedSucces<TData>
   | DetailedFailure<TError>;
-
 export type DetailedAsyncResult<TData, TError extends AnyBaseError> = Promise<
   DetailedResult<TData, TError>
 >;
